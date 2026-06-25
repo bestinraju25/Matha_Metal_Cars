@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matha Stores Chalakudy — Die-Cast Metal Cars</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0d0d;--bg2:#141414;--bg3:#1c1c1c;
+  --red:#e8211a;--red2:#c01a14;--gold:#d4a017;
+  --chrome:#c8cdd6;--text:#f0f0f0;--muted:#888;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --card:#181818;--r:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── ROAD LANES (fixed background) ── */
+.road-bg{position:fixed;bottom:0;left:0;right:0;height:54px;z-index:1;pointer-events:none;overflow:hidden}
+.road-surface{position:absolute;inset:0;background:#111;border-top:2px solid #222}
+.road-line{position:absolute;top:50%;transform:translateY(-50%);height:3px;background:rgba(255,255,255,0.12);width:100%}
+.road-dashes{position:absolute;top:50%;transform:translateY(-50%);height:3px;width:100%;overflow:hidden}
+.road-dashes::before{content:'';position:absolute;top:0;left:0;height:3px;width:200%;background:repeating-linear-gradient(90deg,rgba(255,200,0,0.5) 0,rgba(255,200,0,0.5) 40px,transparent 40px,transparent 80px);animation:road-dash 1.2s linear infinite}
+@keyframes road-dash{0%{transform:translateX(0)}100%{transform:translateX(-80px)}}
+body{padding-bottom:60px}
+
+/* ── ANIMATED CARS ON ROAD ── */
+.car-lane{position:fixed;bottom:0;left:0;right:0;height:54px;z-index:2;pointer-events:none;overflow:hidden}
+.acar{position:absolute;bottom:6px;display:flex;align-items:flex-end}
+.acar svg{height:32px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.8))}
+
+/* right-moving cars */
+@keyframes drive-right{0%{left:-160px}100%{left:calc(100% + 160px)}}
+/* left-moving cars (flipped) */
+@keyframes drive-left{0%{right:-160px}100%{right:calc(100% + 160px)}}
+
+.car-r{animation:drive-right linear infinite}
+.car-l{animation:drive-left linear infinite;transform:scaleX(-1)}
+
+/* headlight glow */
+.headlight{position:absolute;right:-18px;bottom:8px;width:18px;height:8px;background:rgba(255,230,100,0.55);border-radius:0 50% 50% 0;filter:blur(4px)}
+.taillight{position:absolute;left:-14px;bottom:8px;width:14px;height:6px;background:rgba(255,50,30,0.55);border-radius:50% 0 0 50%;filter:blur(3px)}
+
+/* ── NAV ── */
+nav{background:rgba(13,13,13,0.97);border-bottom:1px solid var(--border);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:90}
+.logo-wrap{display:flex;flex-direction:column;line-height:1.1}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:7px}
+.logo-dot{width:9px;height:9px;background:var(--red);border-radius:50%;flex-shrink:0;margin-top:2px}
+.logo-sub{font-size:.62rem;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;padding-left:16px;margin-top:1px}
+.nav-right{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.nav-link{color:var(--muted);font-size:.85rem;font-weight:500;text-decoration:none;cursor:pointer;transition:color .2s;letter-spacing:.4px}
+.nav-link:hover{color:#fff}
+.nav-wa{display:flex;align-items:center;gap:5px;background:#25D366;color:#fff;font-size:.8rem;font-weight:600;padding:.38rem .85rem;border-radius:6px;text-decoration:none;transition:background .2s}
+.nav-wa:hover{background:#1fba58}
+.nav-wa svg{width:14px;height:14px;fill:#fff}
+
+/* ── HERO ── */
+.hero{position:relative;overflow:hidden;padding:5.5rem 2.5rem 4.5rem;text-align:center;background:var(--bg2)}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,0.013) 0,rgba(255,255,255,0.013) 1px,transparent 1px,transparent 7px),repeating-linear-gradient(-45deg,rgba(255,255,255,0.013) 0,rgba(255,255,255,0.013) 1px,transparent 1px,transparent 7px);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;color:var(--red);font-size:.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.2rem}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:28px;height:1px;background:var(--red)}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3rem,10vw,6.5rem);font-weight:800;text-transform:uppercase;letter-spacing:2px;line-height:.95;color:#fff}
+h1 span{color:var(--red)}
+.hero-store{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1rem,3vw,1.45rem);font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-top:.9rem;opacity:.9}
+.hero-sub{color:var(--muted);font-size:.95rem;margin:1rem auto 0;max-width:400px;line-height:1.6}
+.hero-stats{display:flex;justify-content:center;gap:2.5rem;margin-top:2.5rem;flex-wrap:wrap}
+.hstat{text-align:center}
+.hstat-num{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:700;color:#fff;display:block}
+.hstat-lbl{font-size:.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+
+/* ── SECTION ── */
+.sec{max-width:1240px;margin:0 auto;padding:3.5rem 2rem}
+.sec-head{display:flex;align-items:center;gap:1rem;margin-bottom:2.2rem}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#fff;white-space:nowrap}
+.sec-rule{flex:1;height:1px;background:var(--border2)}
+.sec-tag{background:var(--red);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:1px;padding:.25rem .6rem;border-radius:4px;text-transform:uppercase;white-space:nowrap}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+
+/* ── PRODUCT CARD ── */
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:transform .22s,border-color .22s;cursor:default;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-5px);border-color:rgba(232,33,26,0.4)}
+.pcard-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0a0a0a}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s;display:block}
+.pcard:hover .pcard-img img{transform:scale(1.06)}
+.pcard-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,rgba(10,10,10,.7));pointer-events:none}
+.badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--red);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:1.5px;padding:.25rem .55rem;border-radius:3px;text-transform:uppercase}
+.badge.gold{background:var(--gold);color:#0d0d0d}
+.scale-tag{position:absolute;top:10px;right:10px;z-index:2;background:rgba(0,0,0,.7);border:1px solid var(--border2);color:var(--chrome);font-size:.68rem;font-weight:600;padding:.2rem .5rem;border-radius:4px;letter-spacing:.5px}
+.pcard-body{padding:1rem 1.1rem 1.2rem;flex:1;display:flex;flex-direction:column}
+.pcard-name{font-weight:600;font-size:.98rem;color:#fff;line-height:1.3;margin-bottom:.35rem}
+.pcard-desc{font-size:.8rem;color:var(--muted);line-height:1.5;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:.9rem}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.price{display:flex;flex-direction:column}
+.price-amt{font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:700;color:var(--red);line-height:1}
+.price-note{font-size:.7rem;color:var(--muted);margin-top:1px}
+.wa-btn{display:flex;align-items:center;gap:5px;background:#25D366;color:#fff;border:none;border-radius:7px;padding:.48rem .95rem;font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:none;transition:background .2s,transform .1s;white-space:nowrap;flex-shrink:0}
+.wa-btn:hover{background:#1fba58}
+.wa-btn:active{transform:scale(.97)}
+.wa-btn svg{width:15px;height:15px;fill:#fff;flex-shrink:0}
+.no-wa{background:#333;cursor:not-allowed;color:#888;border:none;border-radius:7px;padding:.48rem .95rem;font-size:.8rem;font-weight:600}
+
+/* ── EMPTY ── */
+.empty{grid-column:1/-1;padding:5rem 1rem;text-align:center;color:var(--muted)}
+.empty-icon{font-size:3rem;display:block;margin-bottom:1rem;opacity:.35}
+.empty h3{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;color:var(--chrome);margin-bottom:.4rem;letter-spacing:1px}
+
+/* ── HOW TO ORDER ── */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+.step{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.1rem;position:relative;overflow:hidden}
+.step::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--red)}
+.step-num{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:800;color:rgba(232,33,26,.12);position:absolute;top:6px;right:10px;line-height:1}
+.step-icon{font-size:1.5rem;margin-bottom:.6rem}
+.step-title{font-weight:600;font-size:.95rem;color:#fff;margin-bottom:.35rem}
+.step-text{font-size:.8rem;color:var(--muted);line-height:1.55}
+
+/* ── STRIP BANNER ── */
+.strip{background:var(--red);padding:.65rem 2rem;overflow:hidden;white-space:nowrap}
+.strip-inner{display:inline-block;animation:scroll-strip 22s linear infinite;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#fff}
+.strip-inner span{margin:0 2rem;opacity:.5}
+@keyframes scroll-strip{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── CONTACT SECTION ── */
+.contact-box{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:2rem;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
+.contact-store{display:flex;flex-direction:column;gap:.3rem}
+.contact-store-name{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);line-height:1}
+.contact-store-loc{font-size:.78rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:.2rem}
+.contact-people{display:flex;flex-direction:column;gap:.9rem}
+.contact-person{display:flex;align-items:center;gap:.9rem;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.7rem 1rem}
+.contact-avatar{width:40px;height:40px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;color:#fff;flex-shrink:0}
+.contact-name{font-size:.88rem;font-weight:600;color:#fff}
+.contact-num{font-size:.8rem;color:var(--gold);font-weight:500;margin-top:1px}
+.call-btn{display:flex;align-items:center;gap:5px;background:var(--red);color:#fff;font-size:.75rem;font-weight:600;padding:.32rem .75rem;border-radius:5px;text-decoration:none;transition:background .2s;white-space:nowrap;margin-left:auto;flex-shrink:0}
+.call-btn:hover{background:var(--red2)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);text-align:center;padding:2.5rem 1rem 3rem}
+footer p{color:var(--muted);font-size:.82rem}
+footer strong{color:#fff}
+.footer-store{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.footer-tagline{font-size:.7rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:1.2rem}
+
+/* ── ADMIN TRIGGER ── */
+.admin-trigger{position:fixed;bottom:4.8rem;right:1.2rem;z-index:80;width:40px;height:40px;background:rgba(30,30,30,.9);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:background .2s;opacity:.3}
+.admin-trigger:hover{opacity:1;background:#222}
+
+/* ── ADMIN MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:#161616;border:1px solid var(--border2);border-radius:14px;width:100%;max-width:540px;margin:auto;overflow:hidden}
+.modal-header{background:var(--red);padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff}
+.modal-close{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.3rem;cursor:pointer;line-height:1;transition:color .2s}
+.modal-close:hover{color:#fff}
+.modal-body{padding:1.5rem}
+.modal-tabs{display:flex;gap:0;border:1px solid var(--border2);border-radius:7px;overflow:hidden;margin-bottom:1.4rem}
+.mtab{flex:1;background:none;border:none;color:var(--muted);padding:.55rem;font-size:.82rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s;letter-spacing:.5px}
+.mtab.active{background:var(--red);color:#fff}
+.fl{margin-bottom:.9rem}
+.fl label{display:block;font-size:.75rem;font-weight:600;color:var(--chrome);margin-bottom:.35rem;letter-spacing:.8px;text-transform:uppercase}
+.fi{width:100%;background:#0f0f0f;border:1px solid var(--border2);border-radius:7px;color:#fff;padding:.55rem .85rem;font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--red)}
+textarea.fi{resize:vertical;min-height:72px}
+select.fi option{background:#161616}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.img-drop{border:2px dashed var(--border2);border-radius:var(--r);padding:1.3rem;text-align:center;cursor:pointer;position:relative;transition:border-color .2s,background .2s}
+.img-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.img-drop:hover,.img-drop.drag{border-color:var(--red);background:rgba(232,33,26,.04)}
+.img-drop p{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.img-drop strong{color:var(--red)}
+.img-pre{margin-top:.8rem;display:none}
+.img-pre img{width:100%;max-height:180px;object-fit:cover;border-radius:8px;border:1px solid var(--border2)}
+.sbtn{width:100%;background:var(--red);color:#fff;border:none;border-radius:8px;padding:.7rem;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:.4rem}
+.sbtn:hover{background:var(--red2)}
+.gbtn{background:#1a1a1a;border:1px solid var(--border2);color:var(--chrome)}
+.gbtn:hover{background:#222}
+.mlist{display:flex;flex-direction:column;gap:.5rem;max-height:320px;overflow-y:auto}
+.mitem{display:flex;align-items:center;gap:.75rem;background:#0f0f0f;border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem}
+.mthumb{width:46px;height:46px;border-radius:6px;object-fit:cover;flex-shrink:0;background:#0a0a0a}
+.minfo{flex:1;min-width:0}
+.mname{font-size:.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.mprice{font-size:.75rem;color:var(--red);margin-top:1px}
+.delbtn{background:rgba(232,33,26,.12);border:1px solid rgba(232,33,26,.3);color:var(--red);padding:.28rem .6rem;border-radius:5px;font-size:.75rem;font-weight:600;cursor:pointer;flex-shrink:0;transition:background .2s}
+.delbtn:hover{background:rgba(232,33,26,.28)}
+.login-box{text-align:center;padding:1rem 0}
+.login-box p{color:var(--muted);font-size:.85rem;margin-bottom:1rem}
+.toast{position:fixed;bottom:4rem;left:50%;transform:translateX(-50%) translateY(80px);background:#25D366;color:#fff;padding:.6rem 1.4rem;border-radius:8px;font-size:.88rem;font-weight:500;opacity:0;transition:all .3s;z-index:999;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.err{background:var(--red)}
+@media(max-width:600px){
+  .hero{padding:3.5rem 1.2rem 3rem}
+  .frow{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .sec{padding:2.5rem 1rem}
+  .nav-link{display:none}
+  .contact-box{flex-direction:column;gap:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ROAD BACKGROUND (fixed bottom) -->
+<div class="road-bg">
+  <div class="road-surface"></div>
+  <div class="road-line"></div>
+  <div class="road-dashes"></div>
+</div>
+
+<!-- ANIMATED CARS ON ROAD -->
+<div class="car-lane" id="car-lane"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      Matha Stores
+    </div>
+    <div class="logo-sub">Chalakudy · Die-Cast Collection</div>
+  </div>
+  <div class="nav-right">
+    <a class="nav-link" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Collection</a>
+    <a class="nav-link" onclick="document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'})">Contact</a>
+    <a class="nav-wa" id="nav-wa-link" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Chat Us
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Premium Die-Cast</div>
+  <h1>Metal Cars<br><span>Built Different</span></h1>
+  <div class="hero-store">Matha Stores · Chalakudy</div>
+  <p class="hero-sub">Hand-picked collector-grade scale models. Every detail machined to perfection.</p>
+  <div class="hero-stats">
+    <div class="hstat"><span class="hstat-num" id="stat-count">0</span><span class="hstat-lbl">Models in Stock</span></div>
+    <div class="hstat"><span class="hstat-num">1:18</span><span class="hstat-lbl">to 1:64 Scale</span></div>
+    <div class="hstat"><span class="hstat-num">100%</span><span class="hstat-lbl">Metal Body</span></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    Matha Stores Chalakudy <span>•</span> Die-Cast Metal Cars <span>•</span> Limited Editions <span>•</span> Collector Grades <span>•</span> Scale Models <span>•</span> WhatsApp Orders <span>•</span> Matha Stores Chalakudy <span>•</span> Die-Cast Metal Cars <span>•</span> Limited Editions <span>•</span> Collector Grades <span>•</span> Scale Models <span>•</span> WhatsApp Orders <span>•</span>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class="sec" id="shop">
+  <div class="sec-head">
+    <div class="sec-title">The Collection</div>
+    <div class="sec-rule"></div>
+    <div class="sec-tag" id="count-tag">0 Models</div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- HOW TO ORDER -->
+<div class="sec" id="order-sec" style="padding-top:0">
+  <div class="sec-head">
+    <div class="sec-title">How to Order</div>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><div class="step-icon">🔍</div><div class="step-title">Browse</div><div class="step-text">Scroll through our collection and find your model.</div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-icon">💚</div><div class="step-title">Tap Order</div><div class="step-text">Hit the green WhatsApp button on the car you want.</div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-icon">💬</div><div class="step-title">Confirm</div><div class="step-text">Send the pre-filled message. We confirm stock instantly.</div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-icon">📦</div><div class="step-title">Delivered</div><div class="step-text">Payment and shipping arranged over chat. Simple.</div></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sec" id="contact-sec" style="padding-top:0">
+  <div class="sec-head">
+    <div class="sec-title">Contact Us</div>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="contact-box">
+    <div class="contact-store">
+      <div class="contact-store-name">Matha Stores</div>
+      <div class="contact-store-name" style="font-size:1.1rem;color:var(--chrome);letter-spacing:2px">Chalakudy</div>
+      <div class="contact-store-loc">Kerala, India · Die-Cast Metal Cars</div>
+    </div>
+    <div class="contact-people">
+      <div class="contact-person">
+        <div class="contact-avatar">CN</div>
+        <div>
+          <div class="contact-name">Christin P Nelson</div>
+          <div class="contact-num">+91 97469 85161</div>
+        </div>
+        <a class="call-btn" href="tel:+919746985161">📞 Call</a>
+      </div>
+      <div class="contact-person" style="gap:.9rem">
+        <div class="contact-avatar" style="background:#25D366;font-size:.75rem">WA</div>
+        <div>
+          <div class="contact-name">WhatsApp Orders</div>
+          <div class="contact-num">+91 97469 85161</div>
+        </div>
+        <a class="call-btn" href="https://wa.me/919746985161" target="_blank" rel="noopener" style="background:#25D366">💬 Chat</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-store">Matha Stores</div>
+  <div class="footer-tagline">Chalakudy · Kerala · Premium Die-Cast Collection</div>
+  <p>All orders via <strong>WhatsApp</strong> · Contact <strong>Christin P Nelson</strong> · <strong>+91 97469 85161</strong></p>
+  <p style="margin-top:.5rem;font-size:.7rem;opacity:.3">© 2025 Matha Stores Chalakudy. All rights reserved.</p>
+</footer>
+
+<!-- HIDDEN ADMIN TRIGGER -->
+<div class="admin-trigger" onclick="openLogin()" title="Admin">⚙</div>
+
+<!-- ADMIN OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">⚙ Admin Panel</div>
+      <button class="modal-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="login-screen">
+        <div class="login-box">
+          <p>Enter your admin password to manage products</p>
+          <div class="fl"><label>Password</label><input class="fi" type="password" id="pwd-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+          <button class="sbtn" onclick="doLogin()">Unlock Admin</button>
+          <p style="margin-top:.8rem;font-size:.72rem;color:var(--muted)">Default password: <strong style="color:var(--chrome)">admin123</strong></p>
+        </div>
+      </div>
+      <div id="admin-screen" style="display:none">
+        <div class="modal-tabs">
+          <button class="mtab active" onclick="switchTab('add',this)">Add Product</button>
+          <button class="mtab" onclick="switchTab('manage',this)">Manage</button>
+          <button class="mtab" onclick="switchTab('settings',this)">Settings</button>
+        </div>
+        <div id="tab-add">
+          <div class="fl"><label>Product Photo</label>
+            <div class="img-drop" id="drop-zone">
+              <input type="file" id="img-file" accept="image/*" onchange="handleImg(event)">
+              <div style="font-size:1.8rem">📷</div>
+              <p><strong>Click or drag</strong> to upload</p>
+              <p style="font-size:.72rem;margin-top:.2rem">JPG · PNG · WEBP · max 5 MB</p>
+            </div>
+            <div class="img-pre" id="img-pre"><img id="img-prev" src="" alt="Preview"></div>
+          </div>
+          <div class="fl"><label>Car Name</label><input class="fi" id="f-name" type="text" placeholder="e.g. 1967 Shelby GT500 Eleanor"></div>
+          <div class="frow">
+            <div class="fl"><label>Scale</label>
+              <select class="fi" id="f-scale">
+                <option value="">— select —</option>
+                <option>1:18</option><option>1:24</option><option>1:32</option><option>1:43</option><option>1:64</option><option>Custom</option>
+              </select>
+            </div>
+            <div class="fl"><label>Price (₹)</label><input class="fi" id="f-price" type="number" placeholder="e.g. 2200" min="1"></div>
+          </div>
+          <div class="fl"><label>Description</label><textarea class="fi" id="f-desc" placeholder="Material, era, special details, condition..."></textarea></div>
+          <div class="frow">
+            <div class="fl"><label>Badge</label><input class="fi" id="f-badge" type="text" placeholder="NEW · RARE · LIMITED"></div>
+            <div class="fl"><label>Badge Style</label>
+              <select class="fi" id="f-badge-type"><option value="red">Red</option><option value="gold">Gold</option></select>
+            </div>
+          </div>
+          <button class="sbtn" onclick="addProduct()">＋ Add to Collection</button>
+        </div>
+        <div id="tab-manage" style="display:none">
+          <div style="font-size:.78rem;color:var(--muted);margin-bottom:.9rem">Tap Remove to delete a product from the storefront.</div>
+          <div class="mlist" id="mlist"></div>
+        </div>
+        <div id="tab-settings" style="display:none">
+          <div class="fl">
+            <label>WhatsApp Number (with country code, no +)</label>
+            <input class="fi" id="s-wa" type="tel" placeholder="e.g. 919746985161">
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.3rem">India example: 91 + 10-digit number</div>
+          </div>
+          <button class="sbtn" onclick="saveWa()" style="margin-bottom:.8rem">Save WhatsApp Number</button>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:.5rem">
+            <div class="fl"><label>Change Admin Password</label><input class="fi" id="s-pwd" type="password" placeholder="New password (min 6 chars)"></div>
+            <button class="sbtn gbtn" onclick="savePwd()">Update Password</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SK='ps_products',WK='ps_wa',PK='ps_pwd';
+let imgData=null;
+
+const getP=()=>{try{return JSON.parse(localStorage.getItem(SK))||[]}catch{return[]}};
+const saveP=a=>localStorage.setItem(SK,JSON.stringify(a));
+const getWa=()=>localStorage.getItem(WK)||'';
+const getPwd=()=>localStorage.getItem(PK)||'admin123';
+
+function toast(msg,err=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast'+(err?' err':'')+' show';
+  setTimeout(()=>t.className='toast'+(err?' err':''),2800);
+}
+function waUrl(p){
+  const n=getWa();if(!n)return null;
+  const m=encodeURIComponent(`Hi! I want to order:\n\n🚗 *${p.name}*\nScale: ${p.scale||'N/A'}\nPrice: ₹${Number(p.price).toLocaleString('en-IN')}\n\nPlease confirm availability. Thank you!`);
+  return`https://wa.me/${n}?text=${m}`;
+}
+const WA_SVG=`<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>`;
+
+function render(){
+  const ps=getP();
+  document.getElementById('count-tag').textContent=ps.length+(ps.length===1?' Model':' Models');
+  document.getElementById('stat-count').textContent=ps.length;
+  const nwa=document.getElementById('nav-wa-link');
+  const waBase=getWa();
+  nwa.href=waBase?`https://wa.me/${waBase}`:'https://wa.me/919746985161';
+  const g=document.getElementById('grid');
+  if(!ps.length){
+    g.innerHTML=`<div class="empty"><span class="empty-icon">🏎</span><h3>Collection Coming Soon</h3><p>Products will appear here once added.</p></div>`;
+    return;
+  }
+  g.innerHTML=ps.map((p,i)=>{
+    const link=waUrl(p);
+    const btn=link
+      ?`<a class="wa-btn" href="${link}" target="_blank" rel="noopener">${WA_SVG}Order on WhatsApp</a>`
+      :`<span class="no-wa">Set WA # first</span>`;
+    return`<div class="pcard">
+      <div class="pcard-img">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        ${p.badge?`<div class="badge${p.badgeType==='gold'?' gold':''}">${p.badge}</div>`:''}
+        ${p.scale?`<div class="scale-tag">${p.scale}</div>`:''}
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">${p.name}</div>
+        ${p.desc?`<div class="pcard-desc">${p.desc}</div>`:'<div style="flex:1"></div>'}
+        <div class="pcard-foot">
+          <div class="price"><div class="price-amt">₹${Number(p.price).toLocaleString('en-IN')}</div><div class="price-note">+ shipping</div></div>
+          ${btn}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderManage(){
+  const ps=getP();
+  const ml=document.getElementById('mlist');
+  if(!ps.length){ml.innerHTML=`<div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:.85rem">No products yet.</div>`;return;}
+  ml.innerHTML=ps.map((p,i)=>`
+    <div class="mitem">
+      <img class="mthumb" src="${p.image}" alt="${p.name}">
+      <div class="minfo"><div class="mname">${p.name}</div><div class="mprice">₹${Number(p.price).toLocaleString('en-IN')}${p.scale?' · '+p.scale:''}</div></div>
+      <button class="delbtn" onclick="delProduct(${i})">Remove</button>
+    </div>`).join('');
+}
+function delProduct(i){if(!confirm('Remove this product?'))return;const ps=getP();ps.splice(i,1);saveP(ps);render();renderManage();toast('Product removed.');}
+function handleImg(e){
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>5*1024*1024){toast('Image too large (max 5 MB)',true);return;}
+  const r=new FileReader();
+  r.onload=ev=>{imgData=ev.target.result;document.getElementById('img-prev').src=imgData;document.getElementById('img-pre').style.display='block';};
+  r.readAsDataURL(f);
+}
+function addProduct(){
+  const name=document.getElementById('f-name').value.trim();
+  const price=document.getElementById('f-price').value.trim();
+  const scale=document.getElementById('f-scale').value;
+  const desc=document.getElementById('f-desc').value.trim();
+  const badge=document.getElementById('f-badge').value.trim().toUpperCase();
+  const badgeType=document.getElementById('f-badge-type').value;
+  if(!name){toast('Enter a car name.',true);return;}
+  if(!price||isNaN(price)||+price<=0){toast('Enter a valid price.',true);return;}
+  if(!imgData){toast('Upload a product photo.',true);return;}
+  const ps=getP();
+  ps.unshift({id:Date.now(),name,price:+price,scale,desc,badge,badgeType,image:imgData});
+  saveP(ps);
+  ['f-name','f-price','f-desc','f-badge'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-scale').value='';
+  document.getElementById('img-file').value='';
+  document.getElementById('img-pre').style.display='none';
+  imgData=null;
+  render();toast('✓ Product added!');
+}
+function saveWa(){
+  const n=document.getElementById('s-wa').value.trim().replace(/\D/g,'');
+  if(n.length<10){toast('Enter a valid number.',true);return;}
+  localStorage.setItem(WK,n);render();toast('WhatsApp number saved!');
+}
+function savePwd(){
+  const p=document.getElementById('s-pwd').value.trim();
+  if(p.length<6){toast('Min 6 characters.',true);return;}
+  localStorage.setItem(PK,p);document.getElementById('s-pwd').value='';toast('Password updated!');
+}
+function openLogin(){
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('login-screen').style.display='block';
+  document.getElementById('admin-screen').style.display='none';
+  document.getElementById('pwd-input').value='';
+  setTimeout(()=>document.getElementById('pwd-input').focus(),200);
+}
+function doLogin(){
+  const v=document.getElementById('pwd-input').value;
+  if(v===getPwd()){
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('admin-screen').style.display='block';
+    const wa=getWa();if(wa)document.getElementById('s-wa').value=wa;
+    switchTab('add',document.querySelector('.mtab'));
+    renderManage();
+  }else{toast('Incorrect password.',true);}
+}
+function closeAdmin(){document.getElementById('overlay').classList.remove('open');}
+function switchTab(name,el){
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['add','manage','settings'].forEach(t=>{document.getElementById('tab-'+t).style.display=t===name?'block':'none';});
+  if(name==='manage')renderManage();
+}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===document.getElementById('overlay'))closeAdmin();});
+const dz=document.getElementById('drop-zone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+dz.addEventListener('drop',e=>{
+  e.preventDefault();dz.classList.remove('drag');
+  const f=e.dataTransfer.files[0];
+  if(f&&f.type.startsWith('image/')){
+    const dt=new DataTransfer();dt.items.add(f);
+    document.getElementById('img-file').files=dt.files;
+    handleImg({target:{files:[f]}});
+  }
+});
+
+/* ── CAR ANIMATIONS ── */
+// SVG car silhouettes (side-view, 5 color variants)
+function carSVG(color, style){
+  const cars={
+    sedan:`<svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="18" width="100" height="14" rx="3" fill="${color}"/>
+      <path d="M25 18 Q30 6 45 6 L75 6 Q90 6 95 18Z" fill="${color}"/>
+      <rect x="10" y="28" width="100" height="4" rx="2" fill="${color}" opacity=".7"/>
+      <circle cx="28" cy="33" r="6" fill="#222"/><circle cx="28" cy="33" r="3" fill="#555"/>
+      <circle cx="92" cy="33" r="6" fill="#222"/><circle cx="92" cy="33" r="3" fill="#555"/>
+      <rect x="44" y="8" width="12" height="9" rx="1" fill="rgba(150,220,255,0.5)" stroke="${color}" stroke-width=".5"/>
+      <rect x="64" y="8" width="12" height="9" rx="1" fill="rgba(150,220,255,0.5)" stroke="${color}" stroke-width=".5"/>
+      <rect x="100" y="22" width="8" height="4" rx="1" fill="rgba(255,80,50,0.8)"/>
+    </svg>`,
+    sports:`<svg viewBox="0 0 130 36" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="16" width="120" height="13" rx="2" fill="${color}"/>
+      <path d="M18 16 Q28 4 50 4 L85 4 Q105 5 112 16Z" fill="${color}"/>
+      <rect x="5" y="26" width="120" height="3" rx="1" fill="${color}" opacity=".6"/>
+      <circle cx="26" cy="31" r="6" fill="#111"/><circle cx="26" cy="31" r="2.5" fill="#444"/>
+      <circle cx="100" cy="31" r="6" fill="#111"/><circle cx="100" cy="31" r="2.5" fill="#444"/>
+      <rect x="52" y="6" width="10" height="9" rx="1" fill="rgba(150,220,255,0.55)"/>
+      <rect x="68" y="6" width="10" height="9" rx="1" fill="rgba(150,220,255,0.55)"/>
+      <rect x="110" y="19" width="10" height="3" rx="1" fill="rgba(255,60,40,0.85)"/>
+      <rect x="3" y="19" width="5" height="3" rx="1" fill="rgba(255,220,80,0.9)"/>
+    </svg>`,
+    suv:`<svg viewBox="0 0 130 44" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="14" width="114" height="20" rx="3" fill="${color}"/>
+      <rect x="14" y="6" width="100" height="12" rx="3" fill="${color}" opacity=".9"/>
+      <rect x="8" y="30" width="114" height="4" rx="2" fill="${color}" opacity=".65"/>
+      <circle cx="28" cy="36" r="7" fill="#1a1a1a"/><circle cx="28" cy="36" r="3" fill="#444"/>
+      <circle cx="102" cy="36" r="7" fill="#1a1a1a"/><circle cx="102" cy="36" r="3" fill="#444"/>
+      <rect x="20" y="8" width="16" height="10" rx="1" fill="rgba(150,220,255,0.5)"/>
+      <rect x="56" y="8" width="16" height="10" rx="1" fill="rgba(150,220,255,0.5)"/>
+      <rect x="92" y="8" width="16" height="10" rx="1" fill="rgba(150,220,255,0.5)"/>
+      <rect x="114" y="20" width="6" height="4" rx="1" fill="rgba(255,60,40,0.8)"/>
+    </svg>`
+  };
+  return cars[style]||cars.sedan;
+}
+
+const carConfigs=[
+  {style:'sports',color:'#e8211a',dir:'r',speed:9, delay:0,   bottom:5},
+  {style:'sedan', color:'#2255cc',dir:'r',speed:14,delay:3,   bottom:5},
+  {style:'suv',   color:'#888',   dir:'l',speed:11,delay:1,   bottom:4},
+  {style:'sports',color:'#d4a017',dir:'l',speed:8, delay:5,   bottom:4},
+  {style:'sedan', color:'#228833',dir:'r',speed:16,delay:7,   bottom:5},
+  {style:'suv',   color:'#cc3399',dir:'l',speed:13,delay:9,   bottom:4},
+  {style:'sports',color:'#fff',   dir:'r',speed:10,delay:12,  bottom:5},
+  {style:'sedan', color:'#ff6600',dir:'l',speed:15,delay:4,   bottom:5},
+];
+
+const lane=document.getElementById('car-lane');
+carConfigs.forEach((c,i)=>{
+  const wrap=document.createElement('div');
+  wrap.className='acar car-'+c.dir;
+  wrap.style.cssText=`bottom:${c.bottom}px;animation-duration:${c.speed}s;animation-delay:-${c.delay}s;`;
+  const glow=document.createElement('div');
+  glow.className=c.dir==='r'?'headlight':'taillight';
+  wrap.innerHTML=carSVG(c.color,c.style);
+  wrap.appendChild(glow);
+  lane.appendChild(wrap);
+});
+
+render();
+</script>
+</body>
+</html>
